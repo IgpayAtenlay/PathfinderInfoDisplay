@@ -1,0 +1,31 @@
+{
+    "AttributeValues": {
+        "apexAttribute": "CHARISMA",
+        "isIncreased": [
+            false,
+            true,
+            false,
+            true,
+            true,
+            true
+        ],
+        "startingValue": [
+            0,
+            3,
+            0,
+            1,
+            1,
+            4
+        ]
+    },
+    "ListOfCalculations": {
+        "calculations": [
+            "2d8 + CHA",
+            "(lv5^2:3^2)"
+        ],
+        "labels": [
+            "Treat Wounds",
+            "Demonstrating Levels"
+        ]
+    }
+}
