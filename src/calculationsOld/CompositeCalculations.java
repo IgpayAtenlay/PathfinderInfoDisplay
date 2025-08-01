@@ -1,4 +1,7 @@
-package calculations;
+package calculationsOld;
+
+import calculations.AttributesAndSkills;
+import calculations.LevelBased;
 
 import java.util.Objects;
 

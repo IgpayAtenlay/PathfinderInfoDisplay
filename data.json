@@ -20,12 +20,14 @@
     },
     "ListOfCalculations": {
         "calculations": [
-            "2d8 + CHA",
-            "(lv5^2:3^2)"
+            "2d8 + CHA + lv/2",
+            "(lv5^2:3^2)",
+            "lv + 2 + (lv3:2) + (lv7:2) + (lv15:2)"
         ],
         "labels": [
             "Treat Wounds",
-            "Demonstrating Levels"
+            "Demonstrating Levels",
+            "New Calculation"
         ]
     }
 }

@@ -21,6 +21,7 @@ public class LevelBased {
                 counter--;
             }
             if (counter == 0) {
+                int previousLength = result.length();
                 close = i;
                 if (result.startsWith("(lv", open)) {
                     String infoString = result.substring(open + 3, close);
@@ -37,19 +38,22 @@ public class LevelBased {
                                 String answer = "(" + strings[2] + "+" + strings[3] + "*" + timesAdded + ")";
                                 result = result.replace(result.substring(open, close + 1), answer);
                             } else if (strings.length == 2) {
-                                result = result.replace(result.substring(open, close + 1), strings[1]);
+                                result = result.replace(result.substring(open, close + 1), "(" + strings[1] + ")");
+//                                System.out.println(result);
                             }
                         } else {
-                            result = result.replace(result.substring(open, close + 1), "0");
+                            result = result.replace(result.substring(open, close + 1), "(0)");
                         }
                     } catch (Exception ignored) {
                     }
                 }
+
+                i -= previousLength - result.length();
                 counter = -1;
             }
         }
 
-        result = result.replace("lv", Integer.toString(level));
+        result = result.replace("lv", "(" + level + ")");
         return result;
     }
     public static String[] replace(String origional) {
