@@ -22,12 +22,16 @@
         "calculations": [
             "2d8 + CHA + lv/2",
             "(lv5^2:3^2)",
-            "lv + 2 + (lv3:2) + (lv7:2) + (lv15:2)"
+            "PROF",
+            "(1DC20)(CF:3, F:4, S:5, CS:6)",
+            "(7DC15)(S:1d6,CS:2d6)"
         ],
         "labels": [
             "Treat Wounds",
             "Demonstrating Levels",
-            "New Calculation"
+            "Proficiency",
+            "Testing DCs",
+            "Normal Hit"
         ]
     }
 }

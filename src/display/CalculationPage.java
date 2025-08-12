@@ -1,6 +1,6 @@
 package display;
 
-import calculations.CompleteCalculation;
+import calculations.CompositeCalculation;
 import constants.Attributes;
 import save.Save;
 import util.Formatting;
@@ -88,7 +88,7 @@ public class CalculationPage {
             Object[] column = new Object[22];
             column[0] = labels[i];
             column[1] = calculations[i];
-            String[] averages = CompleteCalculation.average(calculations[i]);
+            String[] averages = CompositeCalculation.inputToOutput(calculations[i]);
             System.arraycopy(averages, 0, column, 2, averages.length);
 
             // add column

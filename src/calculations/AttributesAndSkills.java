@@ -14,6 +14,13 @@ public class AttributesAndSkills {
         result = result.replace("WIS", Integer.toString(AttributeValues.getCurrentValue(Attributes.WISDOM, level)));
         result = result.replace("CHA", Integer.toString(AttributeValues.getCurrentValue(Attributes.CHARISMA, level)));
 
+        result = result.replace("PROF", Integer.toString((level >= 15 ? 8 : level >= 7 ? 6 : level >= 3 ? 4 : 2) + level));
+
+        result = result.replace("T", Integer.toString(2 + level));
+        result = result.replace("E", Integer.toString(4 + level));
+        result = result.replace("M", Integer.toString(6 + level));
+        result = result.replace("L", Integer.toString(8 + level));
+
         return result;
     }
 }

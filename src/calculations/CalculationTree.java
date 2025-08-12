@@ -14,7 +14,7 @@ public class CalculationTree {
         private Node childTwo;
         private double value;
         private final Operation operation;
-        private final boolean parenthesis;
+        private final boolean isParenthesis;
         private final boolean isNumber;
         private boolean openParenthesis;
         public Node(double value) {
@@ -23,7 +23,7 @@ public class CalculationTree {
             this.childOne = null;
             this.childTwo = null;
             this.operation = null;
-            this.parenthesis = false;
+            this.isParenthesis = false;
             this.openParenthesis = false;
         }
         public Node(Node childOne, Operation operation, Node childTwo) {
@@ -31,7 +31,7 @@ public class CalculationTree {
             this.childOne = childOne;
             this.operation = operation;
             this.childTwo = childTwo;
-            this.parenthesis = false;
+            this.isParenthesis = false;
             this.openParenthesis = false;
         }
         public Node() {
@@ -39,7 +39,7 @@ public class CalculationTree {
             this.childOne = null;
             this.childTwo = null;
             this.operation = null;
-            this.parenthesis = true;
+            this.isParenthesis = true;
             this.openParenthesis = false;
         }
         @Override
@@ -68,7 +68,7 @@ public class CalculationTree {
             return string;
         }
         public double average() throws RuntimeException {
-            if (parenthesis) {
+            if (isParenthesis) {
                 return childTwo.average();
             } else if (isNumber) {
                 return value;
@@ -85,7 +85,7 @@ public class CalculationTree {
             }
         }
     }
-    public void add(String string) throws RuntimeException {
+    public void put(String string) throws RuntimeException {
 //        System.out.println(this);
         if (string.equals("(")) {
             // open parenthesis
@@ -128,7 +128,7 @@ public class CalculationTree {
                 Node temp = root;
                 Node childOfRecentOpenParenthesis = root;
                 while (temp.childTwo != null && temp.openParenthesis) {
-                    if (temp.parenthesis) {
+                    if (temp.isParenthesis) {
                         childOfRecentOpenParenthesis = temp.childTwo;
                     }
                     temp = temp.childTwo;
@@ -187,6 +187,9 @@ public class CalculationTree {
         }
     }
     public double average() throws RuntimeException {
+        if (badTree) {
+            throw new RuntimeException("Bad Formatting Error");
+        }
         return root == null ? 0 : root.average();
     }
 

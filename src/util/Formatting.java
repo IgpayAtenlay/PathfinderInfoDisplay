@@ -16,9 +16,9 @@ public class Formatting {
     }
     public static String doubleToString(Double num) {
         if (num == Math.round(num)) {
-            return Integer.toString((int) Math.round(num));
+            return String.format("%.0f", num);
         } else {
-            return Double.toString(num);
+            return String.format("%.1f", num);
         }
     }
 }
